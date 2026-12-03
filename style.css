@@ -619,10 +619,11 @@ body:after {
     left: 10px;
     right: 18px;
   }
+  /*
   .after-grid .branding h3,
   .after-grid .analytics h3 {
     font-size: 0.74rem;
-  }
+  }*/
 }
 @media (prefers-reduced-motion: reduce) {
   *,
