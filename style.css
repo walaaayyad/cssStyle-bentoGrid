@@ -590,7 +590,7 @@ body:after {
     font-size: 0.72rem;
   }
 }
-@media (max-width: 390px) {
+@media (max-width: 560px) {
   .intro {
     margin: 40px auto 28px;
   }
@@ -602,7 +602,7 @@ body:after {
   }
   .after-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(6, 240px);
+    grid-template-rows: repeat(6, 200px);
     grid-template-areas:
       "strategy"
       "targeted"
