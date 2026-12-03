@@ -54,7 +54,7 @@ body:after {
 }
 .intro {
   text-align: center;
-  margin: 0 auto 42px;
+  margin: 42px auto;
   max-width: 850px;
 }
 .eyebrow {
@@ -86,7 +86,7 @@ body:after {
 }
 .panel {
   position: relative;
-  padding: 50px 25px;
+  padding: 60px 25px;
   border: 1px solid #344157;
   border-radius: 25px;
   background: linear-gradient(
@@ -95,7 +95,7 @@ body:after {
     rgba(7, 12, 24, 0.86)
   );
   min-width: 0;
-  margin: 50px auto;
+  margin: 70px auto;
 }
 .panel.after {
   border-color: rgba(139, 92, 246, 0.8);
@@ -146,11 +146,11 @@ body:after {
   letter-spacing: -0.04em;
 }
 .panel-head p {
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   color: #9ba9c0;
   line-height: 1.5;
   margin: 0 auto;
-  max-width: 440px;
+  max-width: 600px;
 }
 .cards {
   display: grid;
@@ -176,7 +176,6 @@ body:after {
   position: relative;
   z-index: 2;
   margin: 0 0 7px;
-  font-size: 1rem;
   line-height: 1.2;
   letter-spacing: -0.025em;
   max-width: 80%;
@@ -212,7 +211,7 @@ body:after {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .before-grid .card {
-  min-height: 176px;
+  min-height: 200px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -305,7 +304,6 @@ body:after {
   pointer-events: none;
 }
 .after-grid .card h3 {
-  font-size: 0.9rem;
   max-width: 75%;
 }
 .after-grid .card p {
@@ -435,7 +433,6 @@ body:after {
   font-size: clamp(1rem, 1.5vw, 1.3rem);
 }
 .after-grid .card p {
-  font-size: 0.77rem;
   max-width: 220px;
 }
 .strategy {
@@ -563,11 +560,9 @@ body:after {
     left: 17px;
     bottom: 17px;
   }
+  .before-grid .card h3,
   .after-grid .card h3 {
     font-size: 1rem;
-  }
-  .after-grid .card p {
-    font-size: 0.72rem;
   }
   .improvements {
     padding: 35px 12px 16px;
@@ -599,15 +594,15 @@ body:after {
   .intro {
     margin: 40px auto 28px;
   }
+  .panel-head {
+    margin: 20px auto;
+  }
   .before-grid {
     grid-template-columns: 1fr;
   }
-  .before-grid .card {
-    min-height: 140px;
-  }
   .after-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(6, 180px);
+    grid-template-rows: repeat(6, 240px);
     grid-template-areas:
       "strategy"
       "targeted"
@@ -615,6 +610,14 @@ body:after {
       "seo"
       "branding"
       "analytics";
+  }
+  .after-grid .card h3 {
+    max-width: 60%;
+  }
+  .card-text {
+    bottom: 18px;
+    left: 10px;
+    right: 18px;
   }
   .after-grid .branding h3,
   .after-grid .analytics h3 {
