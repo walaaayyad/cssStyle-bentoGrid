@@ -385,8 +385,8 @@ body:after {
 }
 .after-grid .targeted .icon::before {
   border-radius: 50%;
-  inset: -9px;
-  border: 1px dashed rgba(196, 181, 253, 0.4);
+  /*inset: -9px;*/
+  border: 1px solid rgba(196, 181, 253, 0.2);
 }
 .after-grid .social .icon {
   color: #f0abfc;
