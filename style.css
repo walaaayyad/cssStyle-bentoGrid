@@ -1,0 +1,631 @@
+:root {
+  --bg: #070b18;
+  --text: #f4f6ff;
+  --muted: #aeb8ce;
+  --cyan: #22d3ee;
+  --purple: #a855f7;
+  --blue: #3b82f6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 48px 24px 60px;
+  background:
+    radial-gradient(ellipse at 50% -20%, #17234b 0, transparent 45%), var(--bg);
+  color: var(--text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  overflow-x: hidden;
+}
+body:before,
+body:after {
+  content: "";
+  position: fixed;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.55;
+}
+body:before {
+  top: -150px;
+  left: -100px;
+  background: radial-gradient(circle at 60% 60%, #2563eb, transparent 68%);
+  box-shadow: 0 0 70px #2563eb;
+}
+body:after {
+  right: -130px;
+  bottom: -150px;
+  background: radial-gradient(circle at 40% 40%, #7c3aed, transparent 68%);
+  box-shadow: 0 0 80px #7c3aed;
+}
+.page {
+  width: min(1240px, 100%);
+  margin: auto;
+}
+.intro {
+  text-align: center;
+  margin: 0 auto 42px;
+  max-width: 850px;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8796bb;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+.intro h1 {
+  font-size: clamp(2rem, 5vw, 3.65rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  margin: 0;
+}
+.intro h1 span {
+  background: linear-gradient(90deg, #c084fc, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro p:last-child {
+  max-width: 670px;
+  margin: 16px auto 0;
+  color: #aab4c9;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.panel {
+  position: relative;
+  padding: 50px 25px;
+  border: 1px solid #344157;
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(13, 20, 37, 0.9),
+    rgba(7, 12, 24, 0.86)
+  );
+  min-width: 0;
+  margin: 50px auto;
+}
+.panel.after {
+  border-color: rgba(139, 92, 246, 0.8);
+  box-shadow:
+    0 0 30px rgba(124, 58, 237, 0.12),
+    inset 0 0 30px rgba(34, 211, 238, 0.035);
+}
+.panel.after:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 25px;
+  padding: 1px;
+  background: linear-gradient(135deg, #a855f7, #2563eb, #22d3ee);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.label {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 34px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #8b9bb9, #526587);
+  color: white;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 7px 22px #0008;
+  z-index: 3;
+}
+.after .label {
+  background: linear-gradient(100deg, #9333ea, #4f46e5, #06b6d4);
+  box-shadow: 0 0 25px #8b5cf6a8;
+}
+.panel-head {
+  text-align: center;
+  margin: 0 0 22px;
+}
+.panel-head h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  margin: 0 0 8px;
+  letter-spacing: -0.04em;
+}
+.panel-head p {
+  font-size: 0.76rem;
+  color: #9ba9c0;
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: 440px;
+}
+.cards {
+  display: grid;
+  gap: 12px;
+}
+.card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #2b3850;
+  background: linear-gradient(145deg, #172235, #111a2b);
+  min-height: 150px;
+}
+.card-text {
+  position: relative;
+  height: 100%;
+  align-content: end;
+  z-index: 1;
+}
+.card h3 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 7px;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  max-width: 80%;
+}
+.card p {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: #aebbd0;
+  /* font-size: 0.72rem; */
+  line-height: 1.45;
+  max-width: 85%;
+}
+.icon {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  width: 38px;
+  height: 38px;
+  color: #8fa4c9;
+  opacity: 0.75;
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.before-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.before-grid .card {
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.before-grid .card h3 {
+  max-width: 100%;
+  /* font-size: 0.95rem; */
+}
+.before-grid .card p {
+  max-width: 100%;
+}
+.before-grid .icon {
+  top: 16px;
+  right: 14px;
+}
+/* AOS animation polish — applied only to the After section */
+.panel.after [data-aos] {
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/***** AFTER: Bento grid arrangement ******/
+.after-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 180px 180px 180px;
+  grid-template-areas:
+    "strategy targeted targeted"
+    "strategy social seo"
+    "branding branding analytics";
+  gap: 14px;
+}
+.after-grid .card {
+  border-radius: 17px;
+  border: 1px solid rgba(94, 213, 255, 0.35);
+  background: linear-gradient(
+    135deg,
+    rgba(22, 48, 67, 0.96),
+    rgba(13, 24, 46, 0.98)
+  );
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 10px 25px #0005,
+    0 0 15px #22d3ee12;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  min-height: 0;
+  padding: 16px;
+}
+.after-grid .card:hover {
+  transform: translateY(-4px);
+  border-color: #22d3ee;
+  box-shadow:
+    0 12px 28px #0007,
+    0 0 22px #22d3ee38;
+}
+.after-grid .card:before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 180px;
+  right: -75px;
+  top: -75px;
+  border-radius: 50%;
+  border: 1px solid rgba(103, 232, 249, 0.1);
+  box-shadow:
+    0 0 0 18px rgba(103, 232, 249, 0.018),
+    0 0 0 38px rgba(167, 139, 250, 0.018);
+  pointer-events: none;
+}
+.after-grid .card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 2px;
+  right: 24px;
+  bottom: 22px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(103, 232, 249, 0.35),
+    transparent
+  );
+  pointer-events: none;
+}
+.after-grid .card h3 {
+  font-size: 0.9rem;
+  max-width: 75%;
+}
+.after-grid .card p {
+  max-width: 78%;
+  color: #c0cde0;
+}
+/* Decorative neon illustrations — unique visual treatment for each Bento card */
+.after-grid .icon {
+  width: 75px;
+  height: 75px;
+  right: 18px;
+  top: 16px;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: #72f4ff;
+  opacity: 1;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(103, 232, 249, 0.2),
+      transparent 48%
+    ),
+    linear-gradient(145deg, rgba(34, 211, 238, 0.1), rgba(139, 92, 246, 0.16));
+  box-shadow:
+    inset 0 0 24px rgba(34, 211, 238, 0.08),
+    0 0 26px rgba(34, 211, 238, 0.1);
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.2));
+}
+.after-grid .icon::before,
+.after-grid .icon::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.after-grid .icon::before {
+  inset: 9px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 21px;
+}
+.after-grid .icon::after {
+  width: 9px;
+  height: 9px;
+  right: 12px;
+  top: 12px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  box-shadow:
+    0 0 12px #a78bfa,
+    0 0 24px #a78bfa;
+}
+.after-grid .icon svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.after-grid .strategy .icon {
+  color: #67e8f9;
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+.after-grid .strategy .icon::before {
+  border-radius: 50%;
+  border-style: dashed;
+}
+.after-grid .targeted .icon {
+  color: #c4b5fd;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(167, 139, 250, 0.2),
+    rgba(34, 211, 238, 0.06) 65%
+  );
+}
+.after-grid .targeted .icon::before {
+  border-radius: 50%;
+  inset: -9px;
+  border: 1px dashed rgba(196, 181, 253, 0.4);
+}
+.after-grid .social .icon {
+  color: #f0abfc;
+  border-radius: 34px 12px 34px 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(232, 121, 249, 0.18),
+    rgba(139, 92, 246, 0.1)
+  );
+}
+.after-grid .seo .icon {
+  color: #a5f3fc;
+  border-radius: 50% 50% 18px 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(34, 211, 238, 0.18),
+    rgba(14, 165, 233, 0.06)
+  );
+}
+.after-grid .branding .icon {
+  color: #f9a8d4;
+  border-radius: 30px 30px 8px 30px;
+  background: linear-gradient(
+    145deg,
+    rgba(244, 114, 182, 0.16),
+    rgba(139, 92, 246, 0.12)
+  );
+}
+.after-grid .analytics .icon {
+  color: #86efac;
+  border-radius: 18px 34px 18px 34px;
+  background: linear-gradient(
+    145deg,
+    rgba(74, 222, 128, 0.15),
+    rgba(34, 211, 238, 0.08)
+  );
+}
+.after-grid .card-copy {
+  bottom: 22px;
+  left: 22px;
+  right: 18px;
+}
+.after-grid .card h3 {
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+}
+.after-grid .card p {
+  font-size: 0.77rem;
+  max-width: 220px;
+}
+.strategy {
+  grid-area: strategy;
+  background: linear-gradient(155deg, #203c4a, #172635 78%) !important;
+}
+.targeted {
+  grid-area: targeted;
+  background: linear-gradient(120deg, #24364a, #192536) !important;
+}
+.social {
+  grid-area: social;
+}
+.seo {
+  grid-area: seo;
+}
+.branding {
+  grid-area: branding;
+  background: linear-gradient(110deg, #29394b, #1b293a) !important;
+}
+.analytics {
+  grid-area: analytics;
+}
+/****** improvements Section *****/
+.improvements {
+  position: relative;
+  margin-top: 56px;
+  padding: 35px 18px 22px;
+  border: 1px solid #6552a6;
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(14, 22, 42, 0.94),
+    rgba(10, 17, 34, 0.96)
+  );
+  box-shadow: 0 0 25px #7c3aed12;
+}
+.improvements h2 {
+  position: absolute;
+  top: -23px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  margin: 0;
+  padding: 8px 32px;
+  border-radius: 30px;
+  background: linear-gradient(100deg, #06b6d4, #4f46e5, #7e22ce);
+  box-shadow: 0 0 22px #7c3aed88;
+  font-size: 1.25rem;
+}
+.improve-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.improve {
+  padding: 0 18px;
+  text-align: center;
+  border-right: 1px solid #53428d;
+}
+.improve:last-child {
+  border: 0;
+}
+.improve-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  color: #c4b5fd;
+  border: 1px solid #8b5cf6aa;
+  background: radial-gradient(circle, #8b5cf655, #31205a88);
+  box-shadow: 0 0 20px #8b5cf655;
+  font-size: 1.4rem;
+}
+.improve h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.improve p {
+  margin: 0;
+  color: #bdc7da;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 950px) {
+  .comparison {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .arrow {
+    display: none;
+  }
+  .panel {
+    padding: 32px 20px 22px;
+  }
+  .after-grid {
+    grid-template-rows: repeat(3, 200px);
+  }
+}
+@media (max-width: 760px) {
+  body {
+    padding: 38px 14px 48px;
+  }
+  .intro {
+    margin-bottom: 38px;
+  }
+  .before-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .after-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 210px 170px 170px 190px;
+    grid-template-areas:
+      "strategy targeted"
+      "strategy social"
+      "seo seo"
+      "branding analytics";
+  }
+  .after-grid .card {
+    padding: 18px;
+  }
+  .after-grid .card-copy {
+    left: 17px;
+    bottom: 17px;
+  }
+  .after-grid .card h3 {
+    font-size: 1rem;
+  }
+  .after-grid .card p {
+    font-size: 0.72rem;
+  }
+  .improvements {
+    padding: 35px 12px 16px;
+    margin-top: 48px;
+  }
+  .improvements h2 {
+    font-size: 1rem;
+    padding: 8px 20px;
+  }
+  .improve-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 0;
+  }
+  .improve {
+    padding: 0 10px;
+    border-right: 0;
+  }
+  .improve:nth-child(odd) {
+    border-right: 1px solid #53428d;
+  }
+  .improve h3 {
+    font-size: 0.85rem;
+  }
+  .improve p {
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 390px) {
+  .intro {
+    margin: 40px auto 28px;
+  }
+  .before-grid {
+    grid-template-columns: 1fr;
+  }
+  .before-grid .card {
+    min-height: 140px;
+  }
+  .after-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, 180px);
+    grid-template-areas:
+      "strategy"
+      "targeted"
+      "social"
+      "seo"
+      "branding"
+      "analytics";
+  }
+  .after-grid .branding h3,
+  .after-grid .analytics h3 {
+    font-size: 0.74rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
